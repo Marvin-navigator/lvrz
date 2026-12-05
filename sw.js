@@ -1,4 +1,4 @@
-const CACHE = 'lvrz-v59';
+const CACHE = 'lvrz-v60';
 const ASSETS = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', e => {
   self.skipWaiting();

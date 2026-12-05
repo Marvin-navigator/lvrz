@@ -21,5 +21,8 @@ window.LVRZ_SITE = 'https://marvin-navigator.github.io/lvrz';
      · LVRZ_SHARE_URL 邀请海报二维码与复制链接的落地地址
                      例：自己的域名上的 join.html，或网盘分享页
    改完记得重新部署；APK 里也要重建才生效。 */
-window.LVRZ_APK_URL = '';
+// 加速镜像：jsDelivr 直连 GitHub 仓库的 dl/ 目录，国内下载比 github.io 快很多
+// （实测 148KB/s vs 28KB/s；它还会把 Content-Type 设成 android 安装包，浏览器直接下载）
+window.LVRZ_APK_BASE = 'https://cdn.jsdelivr.net/gh/Marvin-navigator/lvrz@main/dl/';
+window.LVRZ_APK_URL = window.LVRZ_APK_BASE + 'lvrz.apk';   // 这个别名永远指向最新包
 window.LVRZ_SHARE_URL = '';

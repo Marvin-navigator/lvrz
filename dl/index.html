@@ -99,15 +99,15 @@
     <span class="tag" id="verCode">versionCode 46</span>
   </div>
   <p class="meta" id="meta">4.4 MB · 2026-10-24</p>
-  <p class="meta" id="fileName">文件名：lvrz-1.0.60.apk</p>
+  <p class="meta" id="fileName">文件名：lvrz-1.0.61.apk</p>
 </div>
 
-<a class="btn" id="dl" href="lvrz-1.0.60.apk" download="lvrz-1.0.60.apk" rel="noopener">下载 / 更新</a>
+<a class="btn" id="dl" href="lvrz-1.0.61.apk" download="lvrz-1.0.61.apk" rel="noopener">下载 / 更新</a>
 
 <p class="hint">
   <b>已经装过旧版？</b>直接下载安装就是覆盖升级，<b>记录不会丢</b>。<br>
   安装时若提示「未知来源」，选「允许」。<br>
-  <b>下载完去哪找？</b>「文件管理 → 下载」里找 <b id="fileNameHint">lvrz-1.0.60.apk</b>，点它安装。
+  <b>下载完去哪找？</b>「文件管理 → 下载」里找 <b id="fileNameHint">lvrz-1.0.61.apk</b>，点它安装。
 </p>
 
 <div class="card" style="margin-top:18px">
@@ -135,8 +135,8 @@
 <script>
   // 带版本号的文件名：不会和下载目录里已有的 lvrz.apk / lvrz (1).apk 撞名，
   // 撞名正是"点了仍要下载却没反应"的常见原因
-  var APK_BASE = (window.LVRZ_SITE || (location.origin === 'null' ? '' : location.origin)) + '/dl/';
-  var DEFAULT_FILE = 'lvrz-1.0.60.apk';
+  var APK_BASE = window.LVRZ_APK_BASE || ((window.LVRZ_SITE || (location.origin === 'null' ? '' : location.origin)) + '/dl/');
+  var DEFAULT_FILE = 'lvrz-1.0.61.apk';
 
   var ua = navigator.userAgent || '';
   if (/MicroMessenger|QQ\/[\d.]+/i.test(ua)) {

@@ -378,7 +378,7 @@ footer a:active{opacity:.6}
   'use strict';
 
   var SITE = window.LVRZ_SITE || (location.origin === 'null' ? '' : location.origin);
-  var APK_FALLBACK = SITE + '/dl/lvrz.apk';
+  var APK_FALLBACK = window.LVRZ_APK_URL || (SITE + '/dl/lvrz.apk');
   var APP_STORE_URL = '';            // iPhone 版上架后填这里，例如 https://apps.apple.com/app/id0000000000
   var SCHEME = 'lvrz://open';        // 壳里的唤起协议（AndroidManifest 已声明）
 
@@ -481,8 +481,9 @@ footer a:active{opacity:.6}
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (v) {
         if (!v) return;
-        if (v.apkFile) state.apk = SITE + '/dl/' + v.apkFile;
-        else if (v.apk) state.apk = SITE + '/dl/' + v.apk;
+        var dlBase = window.LVRZ_APK_BASE || (SITE + '/dl/');
+        if (v.apkFile) state.apk = dlBase + v.apkFile;
+        else if (v.apk) state.apk = dlBase + v.apk;
         state.ver = v.versionName || '';
         state.size = v.sizeText || (v.size ? (v.size / 1048576).toFixed(1) + ' MB' : '');
         $('dlVer').textContent = state.ver || '—';
