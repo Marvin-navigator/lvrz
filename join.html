@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>旅人志 · 好友邀请你一起记录旅程</title>
+<meta name="description" content="旅人志是一本走得动的手账：把沿途的照片、心情与足迹收进同一处，想回看时，那一年的风和路都还在。">
+<meta name="theme-color" content="#F8F5F0">
+
+<!-- 分享预览：微信外的平台（QQ / 微博 / Slack / WhatsApp / X）按这里渲染卡片 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="旅人志">
+<meta property="og:title" content="旅人志 · 好友邀请你一起记录旅程">
+<meta property="og:description" content="把沿途的照片、心情与足迹收进同一本手账。扫码打开，一起记录。">
+<meta property="og:image" content="https://marvin-navigator.github.io/lvrz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://marvin-navigator.github.io/lvrz/join.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="旅人志 · 好友邀请你一起记录旅程">
+<meta name="twitter:description" content="把沿途的照片、心情与足迹收进同一本手账。">
+<meta name="twitter:image" content="https://marvin-navigator.github.io/lvrz/og-image.png">
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="旅人志">
+<link rel="manifest" href="manifest.json">
+
+<style>
+/* ---------------------------------------------------------------
+   设计变量：与主应用同一套（纸底 / 墨色 / 鼠尾草绿 / 陶土橙）
+   --------------------------------------------------------------- */
+:root{
+  --paper:#F8F5F0;
+  --card:#FFFFFF;
+  --cream:#F1EDE4;
+  --ink:#1F1E1B;
+  --body:#4A4A44;
+  --muted:#8A867C;
+  --faint:#B4B2A9;
+  --line:#E4DFD3;
+  --sage:#5C7D5C;
+  --sage-dark:#4A6A4A;
+  --sage-tint:#EAF0E4;
+  --terra:#B0683F;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* 注意：.ghost / .cta 里写了 display:block，会盖掉 hidden 属性的默认 display:none */
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;line-height:1.7;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 22px}
+
+/* ---------- 微信内引导条 ---------- */
+#wxBar{
+  display:none;position:fixed;left:0;right:0;top:0;z-index:90;
+  background:var(--terra);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;
+  font-size:13px;line-height:1.55;box-shadow:0 6px 18px rgba(176,104,63,.28);
+}
+#wxBar b{font-weight:600}
+#wxBar .arrow{
+  position:absolute;right:16px;top:calc(6px + env(safe-area-inset-top));
+  width:30px;height:30px;border:2px solid rgba(255,255,255,.85);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+body.wx #wxBar{display:block}
+body.wx .wrap{padding-top:74px}
+
+/* ---------- 顶部 Hero ---------- */
+.hero{text-align:center;padding:34px 0 8px}
+.hero .icon{
+  width:86px;height:86px;border-radius:22px;display:block;margin:0 auto 16px;
+  box-shadow:0 10px 26px rgba(31,30,27,.13);background:var(--sage-tint);object-fit:cover;
+}
+.hero h1{font-family:var(--serif);font-size:34px;font-weight:700;margin:0 0 8px;letter-spacing:1px}
+.hero .slogan{font-size:14px;color:#5F5C54;margin:0 0 18px}
+.invite-chip{
+  display:inline-flex;align-items:center;gap:7px;background:var(--sage-tint);
+  color:var(--sage-dark);border-radius:999px;padding:6px 15px;font-size:12px;font-weight:600;
+}
+.invite-chip span{letter-spacing:2px;font-weight:700}
+.invite-chip.hide{display:none}
+
+/* ---------- 主按钮 ---------- */
+.cta{display:block;width:100%;margin:22px 0 0;border:0;border-radius:15px;padding:17px 20px;
+  background:var(--sage);color:#fff;font-size:16px;font-weight:600;font-family:inherit;
+  cursor:pointer;transition:transform .16s ease,background .16s ease;text-align:center;text-decoration:none}
+.cta:hover{background:var(--sage-dark)}
+.cta:active{transform:scale(.975)}
+.cta-note{font-size:11.5px;color:var(--muted);text-align:center;margin:10px 0 0}
+.ghost{
+  display:block;width:100%;margin:10px 0 0;border:1px solid var(--line);border-radius:15px;
+  padding:14px 20px;background:transparent;color:var(--body);font-size:14px;font-family:inherit;
+  cursor:pointer;text-align:center;transition:background .16s ease}
+.ghost:hover{background:var(--cream)}
+.ghost:active{transform:scale(.985)}
+
+/* ---------- 通用区块 ---------- */
+section{padding:34px 0 0}
+.sec-title{font-family:var(--serif);font-size:19px;font-weight:700;margin:0 0 4px;letter-spacing:.5px}
+.sec-sub{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+.rule{height:1px;background:var(--line);margin:34px 0 0;border:0}
+
+/* ---------- 亮点 ---------- */
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 13px 14px}
+.feat .k{width:26px;height:26px;border-radius:9px;background:var(--sage-tint);display:flex;
+  align-items:center;justify-content:center;margin-bottom:9px}
+.feat h3{font-size:13.5px;margin:0 0 4px;font-weight:600}
+.feat p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.6}
+
+/* ---------- 界面预览（CSS 绘制的手机框，替换成真机截图时改这里） ---------- */
+.shots{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.shots::-webkit-scrollbar{display:none}
+.shot{flex:0 0 auto;width:172px;scroll-snap-align:start}
+.phone{width:172px;height:330px;border-radius:20px;background:var(--paper);border:1px solid var(--line);
+  box-shadow:0 8px 22px rgba(31,30,27,.09);overflow:hidden;position:relative;padding:12px 11px}
+.phone .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.phone .bar b{font-family:var(--serif);font-size:13px}
+.phone .bar i{font-size:8px;font-style:normal;color:var(--faint)}
+.shot .cap{text-align:center;font-size:11px;color:var(--muted);margin-top:8px}
+
+/* 迷你卡片 */
+.mcard{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px;margin-bottom:7px}
+.mcard .ph{height:42px;border-radius:6px;margin-bottom:6px;
+  background:linear-gradient(135deg,#D9E2CE,#B9C9AC 55%,#9FB08F)}
+.mcard .ph.a{background:linear-gradient(140deg,#EBD9C6,#D8BFA4 60%,#C2A684)}
+.mcard .ph.b{background:linear-gradient(150deg,#DCE4E8,#BFCED6 60%,#A2B4BF)}
+.mcard .ln{height:5px;border-radius:3px;background:#E9E5DC;margin-bottom:4px}
+.mcard .ln.s{width:58%}
+.mcard .tt{font-size:9px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.mcard .dt{font-size:8px;color:var(--faint)}
+.chips{display:flex;gap:4px;margin-top:5px}
+.chips i{font-size:7px;font-style:normal;background:var(--sage-tint);color:var(--sage-dark);
+  border-radius:999px;padding:1px 6px}
+
+/* 迷你地图 */
+.mmap{height:112px;border-radius:9px;background:#E7EADF;position:relative;overflow:hidden;margin-bottom:7px}
+.mmap .dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--sage);
+  box-shadow:0 0 0 3px rgba(92,125,92,.16)}
+.mmap .dot.ter{background:var(--terra);box-shadow:0 0 0 3px rgba(176,104,63,.18)}
+.mmap svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- 评价 ---------- */
+.quotes{display:flex;flex-direction:column;gap:10px}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;
+  border-left:3px solid var(--sage-tint)}
+.quote p{margin:0 0 7px;font-size:12.5px;color:var(--body);line-height:1.65}
+.quote .who{font-size:11px;color:var(--faint)}
+.quote .who b{color:var(--sage-dark);font-weight:600}
+.tiny{font-size:10.5px;color:var(--faint);margin:10px 0 0;text-align:center}
+
+/* ---------- 下载区 ---------- */
+.dl-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-top:14px}
+.dl-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--muted);margin-top:12px;justify-content:center}
+.dl-meta span{display:inline-flex;align-items:center;gap:4px}
+.dl-meta b{color:var(--body);font-weight:600}
+
+/* ---------- 页脚 ---------- */
+footer{padding:36px 0 0;text-align:center}
+footer .credit{font-size:11px;color:var(--faint);line-height:1.8}
+footer .links{margin-top:14px;display:flex;gap:16px;justify-content:center;font-size:11.5px}
+footer a{color:var(--sage-dark);text-decoration:none;border-bottom:1px solid rgba(92,125,92,.28)}
+footer a:active{opacity:.6}
+</style>
+</head>
+<body>
+
+<!-- 微信内：先把用户引到系统浏览器，否则微信的内置浏览器会拦下载 -->
+<div id="wxBar">
+  你正在微信里打开，下载会失败 —— 请点右上角 <b>···</b> 选「在浏览器中打开」
+  <div class="arrow">↗</div>
+</div>
+
+<div class="wrap">
+
+  <!-- ================= Hero ================= -->
+  <div class="hero">
+    <img class="icon" src="icon-192.png" alt="旅人志" width="86" height="86">
+    <h1>旅人志</h1>
+    <p class="slogan">记录旅程的见闻，收藏沿途的心动。</p>
+    <div class="invite-chip hide" id="inviteChip">好友邀请码 <span id="refCode">—</span></div>
+  </div>
+
+  <a class="cta" id="mainCta" href="#" role="button">立即下载</a>
+  <p class="cta-note" id="ctaNote">正在识别你的设备…</p>
+  <button class="ghost" id="openApp" type="button" hidden>已经装过了？直接打开</button>
+
+  <!-- ================= 功能亮点 ================= -->
+  <section>
+    <h2 class="sec-title">这本手账能做什么</h2>
+    <p class="sec-sub">不用等回去慢慢整理，路上就能写完</p>
+    <div class="feats">
+      <div class="feat">
+        <div class="k">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.6" y="2.6" width="10.8" height="8.8" rx="2" stroke="#5C7D5C" stroke-width="1.3"/><circle cx="5" cy="6" r="1.1" fill="#5C7D5C"/><path d="M2.6 10.4l3-2.6 2.2 1.9 2-1.7 1.6 1.4" stroke="#5C7D5C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>随手记下眼前</h3>
+        <p>一张照片配一段当时的话，不用讲究文笔。</p>
+      </div>
+      <div class="feat">
+        <div class="k">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 12.6s4.4-4 4.4-7A4.4 4.4 0 002.6 5.6c0 3 4.4 7 4.4 7z" stroke="#5C7D5C" stroke-width="1.3"/><circle cx="7" cy="5.6" r="1.5" stroke="#5C7D5C" stroke-width="1.3"/></svg>
+        </div>
+        <h3>足迹自动点亮</h3>
+        <p>走过的城市在地图上连成一条路，越走越亮。</p>
+      </div>
+      <div class="feat">
+        <div class="k">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11V5.2A2.2 2.2 0 015.2 3h3.6A2.2 2.2 0 0111 5.2V11" stroke="#5C7D5C" stroke-width="1.3" stroke-linecap="round"/><path d="M5.4 6.6h3.2M5.4 9h2.2" stroke="#5C7D5C" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <h3>方言留声</h3>
+        <p>把当地人的一句话录下来，比文字更记得住。</p>
+      </div>
+      <div class="feat">
+        <div class="k">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2.2l1.5 3.1 3.4.5-2.5 2.4.6 3.4L7 10l-3 1.6.6-3.4L2.1 5.8l3.4-.5L7 2.2z" stroke="#5C7D5C" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>随时翻回那一天</h3>
+        <p>按行程回看，也能一键存成长图分享。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 界面预览 ================= -->
+  <section>
+    <h2 class="sec-title">看看里面长什么样</h2>
+    <p class="sec-sub">干净、克制，只有你的记录</p>
+    <div class="shots">
+
+      <!-- 沿途 -->
+      <div class="shot">
+        <div class="phone">
+          <div class="bar"><b>沿途</b><i>2026</i></div>
+          <div class="mcard">
+            <div class="ph"></div>
+            <div class="tt">武汉 · 三天的雨</div>
+            <div class="ln"></div><div class="ln s"></div>
+          </div>
+          <div class="mcard">
+            <div class="ph a"></div>
+            <div class="tt">凤凰 · 江边的夜</div>
+            <div class="ln"></div><div class="ln s"></div>
+          </div>
+          <div class="mcard">
+            <div class="ph b"></div>
+            <div class="tt">重庆 · 雾散了</div>
+            <div class="ln"></div><div class="ln s"></div>
+          </div>
+        </div>
+        <p class="cap">沿途</p>
+      </div>
+
+      <!-- 见闻 -->
+      <div class="shot">
+        <div class="phone">
+          <div class="bar"><b>见闻</b><i>12 条</i></div>
+          <div class="mcard">
+            <div class="ph a" style="height:74px"></div>
+            <div class="tt">坐在江边等天黑</div>
+            <div class="ln"></div><div class="ln"></div><div class="ln s"></div>
+            <div class="chips"><i>素人</i><i>武汉</i></div>
+          </div>
+          <div class="mcard">
+            <div class="tt">早点摊的阿姨说了句方言</div>
+            <div class="ln"></div><div class="ln s"></div>
+            <div class="chips"><i>方言</i></div>
+          </div>
+        </div>
+        <p class="cap">见闻</p>
+      </div>
+
+      <!-- 足迹 -->
+      <div class="shot">
+        <div class="phone">
+          <div class="bar"><b>足迹</b><i>8 城</i></div>
+          <div class="mmap">
+            <svg viewBox="0 0 150 112" preserveAspectRatio="none">
+              <path d="M16 88 Q40 62 58 70 T96 44 T128 26" fill="none" stroke="#5C7D5C" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round"/>
+            </svg>
+            <div class="dot" style="left:13px;top:83px"></div>
+            <div class="dot" style="left:54px;top:65px"></div>
+            <div class="dot" style="left:92px;top:39px"></div>
+            <div class="dot ter" style="left:123px;top:20px"></div>
+          </div>
+          <div class="mcard">
+            <div class="tt">重庆</div>
+            <div class="dt">2026.10 · 3 条见闻</div>
+          </div>
+          <div class="mcard">
+            <div class="tt">武汉</div>
+            <div class="dt">2026.08 · 5 条见闻</div>
+          </div>
+        </div>
+        <p class="cap">足迹</p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ================= 评价 ================= -->
+  <section>
+    <h2 class="sec-title">旅行者怎么说</h2>
+    <p class="sec-sub">来自内测体验者的反馈</p>
+    <div class="quotes">
+      <div class="quote">
+        <p>以前照片存相册、心情发朋友圈，回头什么也拼不起来。现在一趟旅行就是一条时间线，翻起来像又走了一遍。</p>
+        <div class="who">内测体验者 · <b>在路上</b></div>
+      </div>
+      <div class="quote">
+        <p>最喜欢录方言那段。在潮汕录了摊主的一句招呼，现在听到还会笑。</p>
+        <div class="who">内测体验者 · <b>阿栗</b></div>
+      </div>
+      <div class="quote">
+        <p>没有点赞、没有推荐、没有广告，写完就关掉。这一点很难得。</p>
+        <div class="who">内测体验者 · <b>林</b></div>
+      </div>
+    </div>
+    <p class="tiny">以上为内测反馈，欢迎你用过之后告诉我们感受</p>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ================= 下载 ================= -->
+  <section>
+    <h2 class="sec-title">把它带走</h2>
+    <p class="sec-sub" id="dlSub">安卓安装包，装完即用，数据只存在你自己手机里</p>
+    <div class="dl-box">
+      <a class="cta" id="dlCta" href="#" style="margin:0">下载安卓版</a>
+      <div class="dl-meta">
+        <span>版本 <b id="dlVer">—</b></span>
+        <span>大小 <b id="dlSize">—</b></span>
+        <span>系统 <b>Android 8.0+</b></span>
+      </div>
+    </div>
+    <p class="cta-note" style="margin-top:12px">
+      没有账号服务器，所有记录保存在你自己的设备上。<br>
+      换手机用「导出备份」迁移。
+    </p>
+  </section>
+
+  <footer>
+    <p class="credit">
+      此软件由 Marvin 先生设计开发，欢迎各旅行者记录收藏
+    </p>
+    <div class="links">
+      <a href="./index.html">网页版</a>
+      <a href="./dl/index.html">版本与更新</a>
+      <a href="./index.html" id="privacyLink">隐私说明</a>
+    </div>
+  </footer>
+
+</div>
+
+<script src="site.js"></script>
+<script>
+/* ==========================================================================
+ * 扫码落地页逻辑
+ * --------------------------------------------------------------------------
+ * 1. 读 ?ref= 邀请码并展示
+ * 2. 识别环境（微信 / QQ / iOS / Android / 桌面）决定按钮行为
+ * 3. 已装 App 的话试着用 lvrz:// 唤起，唤不起来就回落到下载
+ * 4. 版本号与包名从 dl/version.json 取，取不到用常量兜底
+ * ========================================================================== */
+(function () {
+  'use strict';
+
+  var SITE = window.LVRZ_SITE || (location.origin === 'null' ? '' : location.origin);
+  var APK_FALLBACK = SITE + '/dl/lvrz.apk';
+  var APP_STORE_URL = '';            // iPhone 版上架后填这里，例如 https://apps.apple.com/app/id0000000000
+  var SCHEME = 'lvrz://open';        // 壳里的唤起协议（AndroidManifest 已声明）
+
+  var ua = navigator.userAgent || '';
+  var isWx = /MicroMessenger/i.test(ua);
+  var isQQ = /\bQQ\/|QQBrowser/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var isMobile = isIOS || isAndroid || /Mobile/i.test(ua);
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- 1. 邀请码 ---------- */
+  var ref = '';
+  try {
+    var m = /[?&]ref=([A-Za-z0-9]{4,12})/.exec(location.search);
+    if (m) {
+      ref = m[1].toUpperCase();
+      try { localStorage.setItem('lvrz.ref', ref); } catch (e) { /* 隐私模式忽略 */ }
+    }
+  } catch (e) { ref = ''; }
+
+  if (ref) {
+    $('inviteChip').classList.remove('hide');
+    $('refCode').textContent = ref;
+  } else {
+    var saved = '';
+    try { saved = localStorage.getItem('lvrz.ref') || ''; } catch (e) { saved = ''; }
+    if (saved) {
+      ref = saved;
+      $('inviteChip').classList.remove('hide');
+      $('refCode').textContent = saved;
+    }
+  }
+
+  /* ---------- 2. 环境分类 ---------- */
+  if (isWx) document.body.classList.add('wx');
+
+  var state = { apk: APK_FALLBACK, ver: '', size: '' };
+
+  function renderEnv() {
+    var cta = $('mainCta');
+    var note = $('ctaNote');
+    var openApp = $('openApp');
+    var dlSub = $('dlSub');
+    var dlCta = $('dlCta');
+
+    if (isWx) {
+      // 微信内置浏览器：下载一律被拦，只做引导
+      cta.textContent = '请先在浏览器中打开';
+      cta.href = location.href;
+      note.textContent = '微信里不允许下载安装包。点右上角 ··· → 在浏览器中打开后再下载。';
+      openApp.hidden = true;
+      dlCta.textContent = '复制链接到浏览器打开';
+      dlSub.textContent = '微信内无法下载，需要换到系统浏览器';
+      return;
+    }
+
+    if (isIOS) {
+      if (APP_STORE_URL) {
+        cta.textContent = '在 App Store 下载';
+        cta.href = APP_STORE_URL;
+        note.textContent = 'iPhone 版已上架。';
+      } else {
+        cta.textContent = '先用网页版（iPhone 可加到主屏幕）';
+        cta.href = './index.html';
+        note.textContent = 'iPhone 版正在开发中。网页版功能完整：Safari 打开后点「分享 → 添加到主屏幕」，用起来和 App 一样。';
+      }
+      dlCta.textContent = '打开网页版';
+      dlCta.href = './index.html';
+      dlSub.textContent = 'iOS 暂未发布安装包，可先用网页版';
+      openApp.hidden = true;
+      return;
+    }
+
+    if (isAndroid) {
+      cta.textContent = '下载安卓版';
+      cta.href = state.apk;
+      cta.setAttribute('download', '');
+      note.textContent = '下载后点开安装。若提示「未知来源」，选允许即可；已装旧版会直接覆盖升级，记录不丢。';
+      // 装过 App 的用户：给一个唤起入口
+      openApp.hidden = false;
+      dlCta.textContent = '下载安卓版';
+      dlCta.href = state.apk;
+      dlCta.setAttribute('download', '');
+      return;
+    }
+
+    // 桌面浏览器
+    cta.textContent = '下载安卓版';
+    cta.href = state.apk;
+    note.textContent = '电脑上可以先打开网页版，或下载安装包传到手机。';
+    openApp.hidden = true;
+  }
+
+  /* ---------- 3. 取版本信息 ---------- */
+  function loadVersion() {
+    return fetch('dl/version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (v) {
+        if (!v) return;
+        if (v.apkFile) state.apk = SITE + '/dl/' + v.apkFile;
+        else if (v.apk) state.apk = SITE + '/dl/' + v.apk;
+        state.ver = v.versionName || '';
+        state.size = v.sizeText || (v.size ? (v.size / 1048576).toFixed(1) + ' MB' : '');
+        $('dlVer').textContent = state.ver || '—';
+        $('dlSize').textContent = state.size || '—';
+      })
+      .catch(function () {
+        // 网络异常：不阻塞页面，用常量兜底
+        $('dlVer').textContent = '最新';
+        $('dlSize').textContent = '约 5 MB';
+      });
+  }
+
+  /* ---------- 4. 唤起已安装的 App ---------- */
+  function openInstalled() {
+    var t0 = Date.now();
+    var hidden = false;
+    var onHide = function () { hidden = true; };
+    document.addEventListener('visibilitychange', onHide);
+
+    var target = SCHEME + (ref ? '?ref=' + ref : '');
+    try { location.href = target; } catch (e) { /* 忽略 */ }
+
+    setTimeout(function () {
+      document.removeEventListener('visibilitychange', onHide);
+      // 页面还在前台 → 说明没唤起成功，回落到下载
+      if (!hidden && !document.hidden && Date.now() - t0 < 2600) {
+        goDownload();
+      }
+    }, 1400);
+  }
+
+  function goDownload() {
+    if (isWx) {
+      alert('微信里无法下载安装包，请点右上角 ··· → 在浏览器中打开');
+      return;
+    }
+    location.href = state.apk;
+  }
+
+  /* ---------- 5. 绑定 ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.id) return;
+
+    if (t.id === 'openApp') {
+      e.preventDefault();
+      openInstalled();
+      return;
+    }
+    if (t.id === 'mainCta' || t.id === 'dlCta') {
+      if (isWx) {
+        e.preventDefault();
+        alert('微信里无法下载安装包。请点右上角 ··· → 在浏览器中打开。');
+        return;
+      }
+      if (isAndroid && /Android/i.test(ua) && t.id === 'mainCta') {
+        // 安卓直接下载，交给浏览器处理
+        return;
+      }
+    }
+  });
+
+  renderEnv();
+  loadVersion().then(renderEnv);
+
+  // 已装 App 的情况：安卓浏览器进入时，先问一句要不要直接打开
+  if (isAndroid && !isWx && /[\?&]from=share/.test(location.search)) {
+    $('openApp').hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
