@@ -56,12 +56,22 @@
   /* ---------------- 小工具 ---------------- */
 
   function siteBase() {
-    var o = location.origin || '';
-    // file:// 打开时 origin 是字符串 "null"，不能当成分享域名
-    if (!IS_APP && /^https?:\/\//.test(o)) return o.replace(/\/$/, '');
+    // 1) site.js 里的配置最权威：它知道站点挂在哪个子路径（例如 /lvrz/）
+    var cfg = '';
+    try { cfg = String(window.LVRZ_SITE || '').trim().replace(/\/+$/, ''); } catch (e) { cfg = ''; }
+    if (cfg) return cfg;
     try {
       if (typeof SB_SITE === 'string' && SB_SITE) return SB_SITE.replace(/\/$/, '');
     } catch (e) { /* SB_SITE 不存在时走兜底 */ }
+    // 2) 退回当前地址：注意 origin 不含子路径，必须拼上目录
+    //    （放在 /lvrz/ 这类子路径下时，只用 origin 会拼出 ....host/join.html → 404）
+    if (!IS_APP) {
+      var o = location.origin || '';
+      if (/^https?:\/\//.test(o)) {
+        var dir = String(location.pathname || '/').replace(/[^/]*$/, '');
+        return (o + dir).replace(/\/+$/, '');
+      }
+    }
     return FALLBACK_SITE;
   }
 
