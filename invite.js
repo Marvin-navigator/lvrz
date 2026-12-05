@@ -594,7 +594,10 @@
     var cur = sharedUrl();
     if (input) input.value = cur;
     if (!cur) {
-      paintShareStatus('还没填：二维码会指向我们的站点，那个地址可能已经打不开', 'bad');
+      // 没填自定义地址时，二维码指向本站；把真实站点亮出来，并顺手体检一次
+      var fb = siteBase().replace(/\/+$/, '');
+      paintShareStatus('未填自定义地址：二维码指向本站 ' + fb.replace(/^https?:\/\//, '') + '/join.html', '');
+      if (fb) probeShareUrl(fb + '/join.html');
       return;
     }
     probeShareUrl(cur);
