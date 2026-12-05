@@ -1533,7 +1533,7 @@ function sbRenderAccountCard() {
 
 /* ---------------- 版本检测与更新 ---------------- */
 
-const SB_BUILD = { code: 61, name: '1.0.61' };
+const SB_BUILD = { code: 63, name: '1.0.63' };
 // APK 的 assets 里没有 dl/ 目录，所以更新检测与下载在壳内必须走线上绝对地址
 const SB_IS_APP = location.hostname === 'appassets.androidplatform.net';
 const SB_SITE = window.LVRZ_SITE || '';
@@ -1797,7 +1797,7 @@ async function exportBackup() {
     }
     const payload = {
       app: '旅人志',
-      version: 'v60',
+      version: 'v62',
       exportedAt: new Date().toISOString(),
       store: store,
       assets: assets,

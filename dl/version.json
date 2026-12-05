@@ -1,11 +1,11 @@
 {
-  "versionCode": 61,
-  "versionName": "1.0.61",
+  "versionCode": 63,
+  "versionName": "1.0.63",
   "date": "2026-12-05",
-  "size": 3135295,
+  "size": 3135303,
   "sizeText": "3.0 MB",
   "apk": "lvrz.apk",
-  "apkFile": "lvrz-1.0.61.apk",
+  "apkFile": "lvrz-1.0.63.apk",
   "notes": [
     "分享功能修复：邀请面板里可以直接填「分享地址」（网盘链接或你的落地页），二维码与复制链接都指向它",
     "填了地址会自动检查能不能打开，打不开会当场提示",

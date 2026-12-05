@@ -24,5 +24,5 @@ window.LVRZ_SITE = 'https://marvin-navigator.github.io/lvrz';
 // 加速镜像：jsDelivr 直连 GitHub 仓库的 dl/ 目录，国内下载比 github.io 快很多
 // （实测 148KB/s vs 28KB/s；它还会把 Content-Type 设成 android 安装包，浏览器直接下载）
 window.LVRZ_APK_BASE = 'https://cdn.jsdelivr.net/gh/Marvin-navigator/lvrz@main/dl/';
-window.LVRZ_APK_URL = window.LVRZ_APK_BASE + 'lvrz.apk';   // 这个别名永远指向最新包
+window.LVRZ_APK_URL = window.LVRZ_APK_BASE + 'lvrz-1.0.63.apk';   // 版本号文件：避开别名缓存
 window.LVRZ_SHARE_URL = '';
